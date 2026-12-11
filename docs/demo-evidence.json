@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic local PostgreSQL reference",
+  "sourceRows": 8,
+  "decisions": {
+    "create": 2,
+    "update": 1,
+    "unchanged": 1,
+    "quarantine": 4
+  },
+  "initialContacts": 3,
+  "appliedContacts": 5,
+  "rolledBackContacts": 3,
+  "browserErrors": []
+}

@@ -1,0 +1,38 @@
+{
+  "name": "rowport",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "CSV migration reference with PostgreSQL dry-run plans, quarantine, reconciliation and guarded rollback",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SemmAlexx/rowport.git"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/stack.mjs",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "csv-parse": "7.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  },
+  "engines": {
+    "node": ">=26.7.0",
+    "npm": ">=11"
+  }
+}

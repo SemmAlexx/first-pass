@@ -1,0 +1,10 @@
+.artifacts/
+node_modules/
+frontend/dist/
+test-results/
+playwright-report/
+.env*
+*.key
+*.pem
+*.log
+.DS_Store

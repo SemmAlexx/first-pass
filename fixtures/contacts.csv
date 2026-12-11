@@ -1,0 +1,9 @@
+external_id,full_name,email,company
+C-100,Morgan Lee,morgan@example.invalid,Northstar Labs
+C-102,Casey Example,casey@example.invalid,Lumen Studio
+C-103,Drew Example,not-an-email,Harbor
+C-104,Rowan Alpha,shared@example.invalid,Alpha
+C-105,Rowan Beta,shared@example.invalid,Beta
+C-101,Avery Stone,avery@example.invalid,Seabrook
+C-106,Other Blair,blair@example.invalid,Another Company
+C-107,Zoë Example,zoe@example.invalid,=SUM(1+1)
