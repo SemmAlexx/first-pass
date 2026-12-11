@@ -26,3 +26,9 @@ The verification record documents 22 Node/PostgreSQL checks and 16 browser/HTTP 
 One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.
 
 Original self-initiated portfolio work developed with AI assistance. All public example data is synthetic; customer contracts, revenue and external deployment are not fabricated.
+
+## Current 1.2 release
+
+**First Pass 1.2.0** uses a distinct working interface: Import worksheet: source mapping, row reconciliation, guarded apply and versioned rollback. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/first-pass/actions/runs/48807591309) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+22 domain/contract checks and 16 browser scenarios passed on the implementation commit. One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.

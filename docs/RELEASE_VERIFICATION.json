@@ -1,47 +1,26 @@
 {
-  "release": "1.0.0",
+  "release": "1.2.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
-    {
-      "check": "product-launch-health",
-      "httpStatus": 200,
-      "originalBackend": true
-    },
-    {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "\u2139 tests 22",
-        "\u2139 pass 22",
-        "\u2139 fail 0",
-        "\u2139 skipped 0"
-      ]
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "16 passed (21.2s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
-    }
-  ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "package-lock.json"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "product": "First Pass",
+  "previousName": "RowPort",
+  "repositorySlug": "first-pass",
+  "concept": "Import worksheet: source mapping, row reconciliation, guarded apply and versioned rollback",
+  "implementationCommit": "084e2992c1d24bced8d58a66d741fbb4732c7f61",
+  "implementationCiRun": "https://github.com/SemmAlexx/rowport/actions/runs/48807591309",
+  "ciConclusion": "success",
+  "domainOrContractChecksPassed": 22,
+  "browserScenariosPassed": 16,
+  "additionalNativeIntegrationChecksPassed": 0,
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "pairedVisualEvidence": "../design-qa.md",
+  "dependencyChangesComparedWithPreviousMain": [],
+  "privateStateExcluded": true,
+  "originalSyntheticExamples": true,
+  "publicCaptures": "Current 1.2 application; real retained state",
+  "video": "Historical 1.0 recording, explicitly labelled with previous interface/name",
+  "previousReleaseRecord": "evidence/release-1.0.0-verification.json",
+  "scope": "One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.",
+  "finalPublicationGate": "Exact final source CI, source/history secret scan, license/privacy/large-file review, source/archive equality, release download hashes and every live public file are required before completion."
 }

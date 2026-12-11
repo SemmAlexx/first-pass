@@ -27,3 +27,9 @@ The included 8-row synthetic fixture produces exactly **2 create + 1 update + 1 
 ## Scope of evidence
 
 No throughput, large-dataset, production multi-user, third-party CRM, accounting correctness or universal CSV compatibility claim is made. The supplied Docker Compose database route was not run on this Mac. GitHub Actions uses its own real PostgreSQL 19 service and runs the Node suite, build, browser suite and advisory audit; the workflow badge links to the actual run status.
+
+## Current 1.2 release
+
+**First Pass 1.2.0** uses a distinct working interface: Import worksheet: source mapping, row reconciliation, guarded apply and versioned rollback. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/first-pass/actions/runs/48807591309) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+22 domain/contract checks and 16 browser scenarios passed on the implementation commit. One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.

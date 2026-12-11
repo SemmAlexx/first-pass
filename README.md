@@ -1,5 +1,10 @@
 # First Pass
 
+**Current release: [First Pass 1.2.0](https://github.com/SemmAlexx/first-pass/releases/tag/v1.2.0).** Import worksheet: source mapping, row reconciliation, guarded apply and versioned rollback. [Current product captures](https://semmalexx.github.io/first-pass/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/first-pass/) · [Download release](https://github.com/SemmAlexx/first-pass/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

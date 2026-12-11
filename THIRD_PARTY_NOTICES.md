@@ -19,3 +19,7 @@ See [DEPENDENCY_LICENSES.json](docs/DEPENDENCY_LICENSES.json) for all 68 locked 
 Primary upstreams: [node-postgres](https://github.com/brianc/node-postgres), [CSV](https://github.com/adaltas/node-csv), [React](https://github.com/facebook/react), [Vite](https://github.com/vitejs/vite), [TypeScript](https://github.com/microsoft/TypeScript), [Playwright](https://github.com/microsoft/playwright), [Lightning CSS](https://github.com/parcel-bundler/lightningcss).
 
 The interface uses system fonts, original CSS and text/geometric symbols. Screenshots and video show synthetic names and reserved example.invalid addresses. No customer assets, testimonials, paid fonts or stock media are included.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. Locked dependency versions remain unchanged relative to the previous main release. Original dependency licenses and notices remain applicable.

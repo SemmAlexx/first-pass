@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-11
+
+- Rename RowPort to First Pass; preserve runtime compatibility and repository history.
+- Import worksheet: source mapping, row reconciliation, guarded apply and versioned rollback.
+- Publish current real captures, paired visual checks and a distinct public presentation.
+- Record full implementation checks and retain original release evidence; label the older video.
+
 ## 1.0.0 — 2026-12-11
 
 - Release the documented complete local workflow with its original backend and explicit boundaries.
