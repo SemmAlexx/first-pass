@@ -1,5 +1,9 @@
 # RowPort
 
+**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/rowport/) · [Download release](https://github.com/SemmAlexx/rowport/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+
+The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+
 **A clear plan for every row.** A CSV import and reconciliation reference that writes to actual PostgreSQL, explains rejected records and refuses to roll back over later work.
 
 [![Verify RowPort](https://github.com/SemmAlexx/rowport/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/rowport/actions/workflows/verify.yml)

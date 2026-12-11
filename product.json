@@ -1,0 +1,47 @@
+{
+  "slug": "rowport",
+  "name": "RowPort",
+  "tagline": "A clear plan for every row.",
+  "summary": "A local CSV import and reconciliation tool with explicit mapping, dry runs, real PostgreSQL writes and conflict-aware rollback.",
+  "stack": "React \u00b7 TypeScript \u00b7 Node.js \u00b7 PostgreSQL",
+  "localUrl": "http://127.0.0.1:8811",
+  "postgres": true,
+  "pgVariable": "ROWPORT_PG_BIN",
+  "python": false,
+  "pythonApp": false,
+  "start": [
+    "scripts/stack.mjs"
+  ],
+  "screens": [
+    [
+      "docs/preview.png",
+      "Mapping and preview"
+    ],
+    [
+      "docs/target.png",
+      "Target contacts"
+    ],
+    [
+      "docs/workspace.png",
+      "Reconciliation"
+    ],
+    [
+      "docs/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/demo.webm",
+  "guide": "docs/HANDOVER.md",
+  "verification": "docs/ACCEPTANCE.md",
+  "checks": "22 Node/PostgreSQL checks and 16 browser/HTTP scenarios",
+  "flow": [
+    "Load the original synthetic CSV and explicitly map its columns.",
+    "Inspect create/update/unchanged/quarantine decisions before changing contacts.",
+    "Acknowledge quarantine and apply the current sealed plan once.",
+    "Download the receipt and evidence; roll back only when affected contacts have not changed."
+  ],
+  "boundary": "One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.",
+  "state": "Keep .env with the private .artifacts/native PostgreSQL workspace. Stop the owned database before copying its files; use PostgreSQL backup tools for database exports.",
+  "access": "No sign-in is needed for the loopback workspace. Do not expose this single-operator service on a network.",
+  "version": "1.0.0"
+}
