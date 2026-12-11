@@ -1,4 +1,4 @@
-# RowPort 1.0 — released scope
+# First Pass 1.0 — released scope
 
 ## Delivered product
 

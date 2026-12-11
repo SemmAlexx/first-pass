@@ -1,6 +1,6 @@
 {
   "slug": "rowport",
-  "name": "RowPort",
+  "name": "First Pass",
   "tagline": "A clear plan for every row.",
   "summary": "A local CSV import and reconciliation tool with explicit mapping, dry runs, real PostgreSQL writes and conflict-aware rollback.",
   "stack": "React \u00b7 TypeScript \u00b7 Node.js \u00b7 PostgreSQL",
@@ -43,5 +43,7 @@
   "boundary": "One local operator and a fixed contact schema. No CRM connector, fuzzy matching, production sign-in or arbitrary schema migration. Sensitive input remains in the private local workspace.",
   "state": "Keep .env with the private .artifacts/native PostgreSQL workspace. Stop the owned database before copying its files; use PostgreSQL backup tools for database exports.",
   "access": "No sign-in is needed for the loopback workspace. Do not expose this single-operator service on a network.",
-  "version": "1.0.0"
+  "version": "1.2.0",
+  "previousName": "RowPort",
+  "repositorySlug": "first-pass"
 }

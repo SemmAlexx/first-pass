@@ -229,94 +229,46 @@ function App() {
   const completed = batch && ["applied", "rolled_back"].includes(batch.status);
   return (
     <div className="shell">
-      <aside>
+      <div className="import-masthead">
         <a className="brand" href="/">
-          <span>▥</span>RowPort
+          First Pass
         </a>
-        <div className="workspace">
-          <span>R</span>
-          <div>
-            Migration workspace<small>Local reference directory</small>
-          </div>
-        </div>
-        <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Workspace">
-          {["Import workspace", "Target contacts", "How it works"].map(
-            (v, i) => (
-              <button
-                key={v}
-                aria-label={v}
-                className={view === v ? "active" : ""}
-                onClick={() => {
-                  setView(v);
-                  setError("");
-                }}
-              >
-                <span aria-hidden="true">{["⇥", "▦", "⊙"][i]}</span>
-                {v}
-              </button>
-            ),
-          )}
+          {["Import workspace", "Target contacts", "How it works"].map((v) => (
+            <button
+              key={v}
+              aria-label={v}
+              className={view === v ? "active" : ""}
+              onClick={() => {
+                setView(v);
+                setError("");
+              }}
+            >
+              {v}
+            </button>
+          ))}
         </nav>
-        <div className="side-note">
-          <i />
-          Actual PostgreSQL
-          <p>
-            Review the plan.
-            <br />
-            Account for every row.
-          </p>
-          <a
-            href="https://github.com/SemmAlexx/rowport"
-            target="_blank"
-            rel="noreferrer"
+        <div className="top-actions">
+          <button
+            className="secondary"
+            disabled={busy}
+            onClick={() => upload.current?.click()}
           >
-            Source & acceptance evidence ↗
-          </a>
+            Upload CSV
+          </button>
+          <button className="primary" disabled={busy} onClick={sample}>
+            Load synthetic sample
+          </button>
         </div>
-      </aside>
+      </div>
       <main>
-        <header>
-          <span>
-            Workspace <b>/</b> {view}
-          </span>
-          <span className="db-tag">
-            <i />
-            POSTGRESQL · REV {state?.revision ?? "—"}
-          </span>
-        </header>
         <div className="content">
-          <div className="title">
-            <div>
-              <p className="eyebrow">ROWPORT / DATA MIGRATION REFERENCE</p>
-              <h1>
-                {view === "Import workspace"
-                  ? "A clear plan for every row."
-                  : view === "Target contacts"
-                    ? "The data, after the decision."
-                    : "A move you can explain."}
-              </h1>
-              <p className="subtitle">
-                {view === "Import workspace"
-                  ? "Map the source. Inspect the changes. Commit with evidence."
-                  : view === "Target contacts"
-                    ? "Actual records read from the local PostgreSQL target."
-                    : "Source fingerprints, explicit decisions and a guarded return path."}
-              </p>
+          {view !== "Import workspace" && (
+            <div className="workspace-context">
+              <h1>{view}</h1>
+              <span>Local PostgreSQL · revision {state?.revision ?? "—"}</span>
             </div>
-            <div className="top-actions">
-              <button className="secondary" disabled={busy} onClick={sample}>
-                Load synthetic sample
-              </button>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => upload.current?.click()}
-              >
-                ＋ Upload CSV
-              </button>
-            </div>
-          </div>
+          )}
           <input
             className="file-input"
             type="file"
@@ -325,13 +277,6 @@ function App() {
             aria-label="Upload CSV file"
             onChange={(e) => ingest(e.target.files?.[0])}
           />
-          <div className="scope-banner">
-            <span>LOCAL REFERENCE</span>
-            <p>
-              Synthetic examples · Single operator · No Salesforce, HubSpot or
-              other external CRM connection
-            </p>
-          </div>
           {error && (
             <div className="error" role="alert">
               <strong>Operation refused</strong>
@@ -341,26 +286,16 @@ function App() {
           )}
           {notice && (
             <div className="notice" role="status">
-              ✓ {notice}
+              {notice}
+              <button
+                className="text-button"
+                aria-label="Dismiss update"
+                onClick={() => setNotice("")}
+              >
+                Dismiss
+              </button>
             </div>
           )}
-          <div className="metrics">
-            <Metric
-              title="Target contacts"
-              value={String(state?.contacts.length ?? 0)}
-              note="Actual PostgreSQL rows"
-            />
-            <Metric
-              title="Import batches"
-              value={String(state?.batches.length ?? 0)}
-              note="Source bytes and decisions retained"
-            />
-            <Metric
-              title="Target revision"
-              value={String(state?.revision ?? "—")}
-              note="Changed by committed target operations"
-            />
-          </div>
           {view === "Import workspace" && (
             <div className="workspace-grid">
               <section className="batch-list">
@@ -388,17 +323,14 @@ function App() {
                           {b.status.replaceAll("_", " ")}
                         </span>
                       </div>
-                      <span className="batch-arrow">↗</span>
                     </button>
                   ))
                 ) : (
                   <div className="list-empty">
-                    <span>⇥</span>
                     <p>Your first import starts with a source file.</p>
                   </div>
                 )}
                 <div className="batch-note">
-                  <span>◇</span>
                   <p>
                     Original source bytes remain separate from normalized values
                     and target changes.
@@ -408,9 +340,8 @@ function App() {
               <section className="batch-panel">
                 {!batch ? (
                   <div className="empty-workspace">
-                    <span className="empty-symbol">⇥</span>
                     <p className="eyebrow">BEFORE THE FIRST WRITE</p>
-                    <h2>Start with a reviewable source.</h2>
+                    <h1>Start with a reviewable source.</h1>
                     <p>
                       Upload a UTF-8 CSV or load the synthetic sample. Every
                       record is classified as create, update, unchanged or
@@ -422,7 +353,6 @@ function App() {
                       onClick={sample}
                     >
                       Explore the synthetic sample{" "}
-                      <span aria-hidden="true">→</span>
                     </button>
                     <div className="empty-steps">
                       <span>01 · MAP</span>
@@ -437,7 +367,7 @@ function App() {
                         <p className="eyebrow">
                           SOURCE / {batch.csv.rows.length} DATA ROWS
                         </p>
-                        <h2>{batch.name}</h2>
+                        <h1>{batch.name}</h1>
                         <p>
                           SHA-256 <code>{batch.sha.slice(0, 18)}…</code>
                         </p>
@@ -464,15 +394,6 @@ function App() {
                             columns.
                           </p>
                         </div>
-                        {!completed && (
-                          <button
-                            className="secondary"
-                            disabled={busy}
-                            onClick={() => action("plan")}
-                          >
-                            {batch.plan ? "Rebuild preview" : "Build preview"}
-                          </button>
-                        )}
                       </div>
                       <div className="mapping-grid">
                         {columns.map((k) => (
@@ -504,6 +425,15 @@ function App() {
                           </label>
                         ))}
                       </div>
+                      {!completed && (
+                        <button
+                          className="secondary mapping-action"
+                          disabled={busy}
+                          onClick={() => action("plan")}
+                        >
+                          {batch.plan ? "Rebuild preview" : "Build preview"}
+                        </button>
+                      )}
                     </section>
                     {!batch.plan ? (
                       <section className="source-preview">
@@ -549,7 +479,7 @@ function App() {
                               href={"/api/batches/" + batch.id + "/evidence"}
                               download
                             >
-                              Export evidence ↗
+                              Export evidence
                             </a>
                           </div>
                           <div className="decision-counts">
@@ -591,7 +521,7 @@ function App() {
                             <table>
                               <thead>
                                 <tr>
-                                  <th>Record</th>
+                                  <th>Source row</th>
                                   <th>Decision</th>
                                   <th>External ID / name</th>
                                   <th>Email / company</th>
@@ -660,13 +590,6 @@ function App() {
                         </section>
                         <section className="commit-panel">
                           <div className="commit-header">
-                            <span className="commit-icon">
-                              {batch.status === "applied"
-                                ? "✓"
-                                : batch.status === "rolled_back"
-                                  ? "↶"
-                                  : "⇥"}
-                            </span>
                             <div>
                               <h3>
                                 {batch.status === "applied"
@@ -731,7 +654,7 @@ function App() {
                                       }
                                       download
                                     >
-                                      Download their reasons ↗
+                                      Download their reasons
                                     </a>
                                   </span>
                                 </label>
@@ -839,7 +762,7 @@ function App() {
                   <p>Current committed contacts · revision {state?.revision}</p>
                 </div>
                 <a className="secondary" href="/api/contacts.csv" download>
-                  Export target CSV ↗
+                  Export target CSV
                 </a>
               </div>
               <div className="table-scroll">
@@ -986,7 +909,8 @@ function App() {
           )}
           <footer>
             <span>
-              RowPort <b>·</b> Move the data. Keep the evidence.
+              First Pass <b>·</b> Local single-operator PostgreSQL workspace ·
+              Synthetic examples · No external CRM connection
             </span>
             <span>PostgreSQL / Source fingerprints / Guarded rollback</span>
           </footer>

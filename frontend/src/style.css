@@ -1415,7 +1415,7 @@ footer b {
   color: #54778b;
 }
 .reason-cell {
-  font-size: 10px !important;
+  font-size: 10px;
 }
 .badge.create {
   color: #437553;
@@ -1484,3 +1484,1129 @@ footer b {
     font-size: 13px;
   }
 }
+
+/* First Pass 1.2 — data workspace. Legacy component rules above remain for detail forms. */
+:root {
+  color: #25232d;
+  background: #f5f5f8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  --ink: #272331;
+  --accent: #5724ab;
+  --line: #cdd0da;
+}
+.shell {
+  display: block;
+}
+.import-masthead {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 24px;
+  background: white;
+  border-bottom: 1px solid #c0c1cc;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: -1px;
+  padding: 0;
+  color: #17141e;
+  white-space: nowrap;
+}
+.import-masthead nav {
+  display: flex;
+  gap: 30px;
+  align-self: stretch;
+}
+.import-masthead nav button {
+  font-size: 14px;
+  padding: 17px 2px 13px;
+  border-radius: 0;
+  background: transparent;
+  color: #222;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.import-masthead nav button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+.import-masthead .top-actions {
+  margin-left: auto;
+  gap: 12px;
+}
+.import-masthead .top-actions button {
+  font-size: 13px;
+  padding: 9px 17px;
+}
+main {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.content {
+  padding: 12px 8px 20px;
+  max-width: none;
+}
+.workspace-context {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 10px;
+  font-size: 11px;
+  color: #5e596b;
+}
+.workspace-context h1 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.scope-banner {
+  background: transparent;
+  border: 0;
+  padding: 0 8px 12px;
+  color: #625d6b;
+  font-size: 10px;
+  gap: 12px;
+}
+.scope-banner span {
+  font-size: 9px;
+  background: #eae5f4;
+  color: #493c62;
+}
+.scope-banner p {
+  font-size: 10px;
+}
+.workspace-grid {
+  grid-template-columns: minmax(205px, 18.7%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.batch-list,
+.batch-panel {
+  background: transparent;
+  border-radius: 4px;
+  border-color: var(--line);
+}
+.batch-list {
+  background: #f8f8fa;
+  padding: 0;
+}
+.batch-list .section-heading {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.batch-item {
+  margin: 7px 4px;
+  width: calc(100% - 8px);
+  padding: 14px;
+  border-radius: 3px;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-left: 4px solid transparent;
+}
+.batch-item.selected {
+  background: #eee7fc;
+  border-color: var(--accent);
+}
+.file-mark {
+  display: none;
+}
+.batch-item strong {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.batch-item small {
+  font-size: 10px;
+}
+.batch-note {
+  border: 0;
+  padding: 16px;
+  font-size: 10px;
+}
+.batch-panel {
+  border: 0;
+  overflow: visible;
+  min-width: 0;
+}
+.batch-heading {
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+}
+.batch-heading h2 {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+.batch-heading .eyebrow {
+  font-size: 9px;
+  margin-bottom: 5px;
+  color: #676174;
+}
+.batch-heading p {
+  font-size: 11px;
+  color: #514c61;
+  margin-top: 6px;
+}
+.progress {
+  padding: 12px 10px;
+  gap: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  margin: 0;
+}
+.progress span {
+  flex: 1;
+  font-size: 13px;
+  padding: 15px;
+  border: 1px solid #d0cbdc;
+  background: #f4f3f7;
+  border-radius: 3px;
+}
+.progress span.active {
+  background: #eee7fc;
+  border-color: #c6b2ed;
+  color: #54239c;
+}
+.mapping {
+  margin: 0;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+.mapping-title h3,
+.plan-title h3 {
+  font-size: 18px;
+}
+.mapping-title {
+  margin-bottom: 15px;
+}
+.mapping-title p {
+  font-size: 12px;
+}
+.mapping-grid {
+  gap: 20px;
+}
+.mapping-grid label {
+  font-size: 13px;
+  color: var(--ink);
+}
+input,
+select,
+textarea {
+  border-color: #9d9ba9;
+  color: var(--ink);
+  border-radius: 3px;
+  font-size: 13px;
+  padding: 9px;
+  background: white;
+}
+select {
+  height: 39px;
+}
+.plan-summary {
+  margin: 14px 0 0;
+  padding: 12px 12px 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.plan-title {
+  padding: 0 8px;
+}
+.plan-title p {
+  font-size: 11px;
+}
+.text-button {
+  font-size: 12px;
+  color: var(--accent);
+}
+.decision-counts {
+  display: flex;
+  gap: 12px;
+  margin: 13px 8px 8px;
+}
+.decision-counts button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 2px;
+  background: white;
+  font-size: 13px;
+  color: #4b4657;
+}
+.decision-counts button strong {
+  font-size: 17px;
+  color: var(--accent);
+}
+.decision-counts button.selected {
+  background: #eee7fc;
+  outline: 1px solid #b5a1d9;
+}
+.filter-label {
+  font-size: 10px;
+  margin: 0 8px 8px;
+}
+.table-scroll {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 690px;
+}
+th {
+  padding: 10px;
+  background: #ececf1;
+  color: #211d2a;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-right: 1px solid var(--line);
+}
+td {
+  padding: 10px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid #e6e4eb;
+  color: var(--ink);
+}
+td:nth-child(3),
+td:nth-child(4) {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+td small {
+  font-size: 11px;
+  margin-top: 3px;
+  color: #5c5668;
+}
+.reason-cell {
+  font-size: 11px;
+  max-width: 300px;
+}
+.badge {
+  border-radius: 3px;
+  font-size: 10px;
+  padding: 4px 6px;
+}
+.badge.update,
+.badge.planned {
+  background: #eee7fc;
+  color: #54239c;
+}
+.badge.create {
+  background: #edf4ea;
+  color: #365f34;
+}
+.badge.quarantine {
+  background: #fff1df;
+  color: #854809;
+}
+.commit-panel {
+  margin: 12px 0 0;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.commit-header {
+  padding: 0;
+  margin-bottom: 12px;
+}
+.commit-header h3 {
+  font-size: 18px;
+}
+.commit-header p {
+  font-size: 11px;
+}
+.ack {
+  font-size: 12px;
+  align-items: flex-start;
+}
+.ack input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.note-label {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.note-label textarea {
+  min-height: 48px;
+  height: 48px;
+}
+.primary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: white;
+  border-radius: 3px;
+  font-size: 12px;
+  padding: 10px 16px;
+}
+.primary:hover:not(:disabled) {
+  background: #431584;
+}
+.secondary {
+  color: var(--accent);
+  background: white;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: 12px;
+  padding: 9px 15px;
+}
+.secondary:hover:not(:disabled) {
+  background: #eee7fc;
+}
+.history {
+  margin: 12px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.notice {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 12px;
+  background: #eee9f5;
+  border: 1px solid #d3c6e7;
+}
+.error {
+  font-size: 12px;
+}
+.contacts-panel,
+.about-panel {
+  margin: 0 12px;
+  background: #fff;
+}
+.contacts-panel .section-heading {
+  padding: 16px 0;
+}
+.empty-workspace {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-height: 560px;
+  padding: 70px 30px;
+}
+.empty-workspace h2 {
+  font-size: 26px;
+}
+.empty-workspace p {
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.empty-steps {
+  color: var(--accent);
+}
+.empty-steps span {
+  background: #f2edf9;
+  border-color: #d8cbe9;
+}
+.muted {
+  font-size: 12px;
+}
+footer {
+  margin: 18px 8px;
+  font-size: 10px;
+  color: #6e6779;
+}
+.reconciliation {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .import-masthead {
+    gap: 22px;
+    padding: 0 16px;
+  }
+  .import-masthead nav {
+    gap: 16px;
+  }
+  .import-masthead nav button {
+    font-size: 12px;
+  }
+  .import-masthead .top-actions {
+    gap: 8px;
+  }
+  .import-masthead .top-actions button {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+  .workspace-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .mapping-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scope-banner {
+    flex-wrap: wrap;
+  }
+  .decision-counts {
+    gap: 9px;
+  }
+  .batch-heading h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .import-masthead {
+    padding: 12px;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .import-masthead nav {
+    order: 3;
+    width: 100%;
+    gap: 20px;
+    overflow: auto;
+  }
+  .import-masthead nav button {
+    padding: 9px 0;
+  }
+  .import-masthead .top-actions {
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .import-masthead .top-actions button {
+    font-size: 10px;
+    padding: 7px;
+  }
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .batch-list {
+    max-height: 230px;
+    overflow: auto;
+  }
+  .batch-list .section-heading {
+    padding: 10px 14px;
+  }
+  .batch-list .batch-item {
+    padding: 10px;
+  }
+  .batch-note {
+    display: none;
+  }
+  .batch-item small {
+    display: none;
+  }
+  .batch-item > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .content {
+    padding: 10px 8px;
+  }
+  .workspace-context {
+    flex-wrap: wrap;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .scope-banner {
+    display: block;
+    padding-bottom: 8px;
+  }
+  .scope-banner span {
+    display: inline-block;
+    margin-bottom: 5px;
+  }
+  .scope-banner p {
+    font-size: 9px;
+  }
+  .batch-heading {
+    padding: 14px;
+  }
+  .batch-heading h2 {
+    font-size: 20px;
+  }
+  .progress {
+    padding: 8px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .progress span {
+    padding: 9px 6px;
+    font-size: 10px;
+  }
+  .mapping {
+    padding: 14px;
+  }
+  .mapping-title {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mapping-grid {
+    gap: 10px;
+  }
+  .mapping-grid label {
+    font-size: 11px;
+  }
+  .mapping-title p {
+    font-size: 11px;
+  }
+  .mapping select {
+    font-size: 11px;
+  }
+  .plan-summary {
+    padding: 12px 8px;
+  }
+  .plan-title {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .decision-counts {
+    margin: 8px 0;
+    gap: 3px;
+    justify-content: space-between;
+  }
+  .decision-counts button {
+    font-size: 10px;
+    padding: 6px 2px;
+    gap: 2px;
+  }
+  .decision-counts button strong {
+    font-size: 15px;
+  }
+  .commit-panel {
+    padding: 14px;
+  }
+  .history {
+    padding: 14px;
+  }
+  .commit-header h3 {
+    font-size: 17px;
+  }
+  .contacts-panel,
+  .about-panel {
+    margin: 0;
+    padding: 14px;
+  }
+  .empty-workspace {
+    min-height: 320px;
+    padding: 40px 20px;
+  }
+  .empty-workspace h2 {
+    font-size: 22px;
+  }
+  .empty-steps {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .notice {
+    padding: 10px;
+  }
+  .error {
+    padding: 12px;
+  }
+  .reconciliation {
+    display: flex;
+  }
+}
+@media (max-width: 360px) {
+  .import-masthead .top-actions {
+    max-width: 158px;
+  }
+  .import-masthead nav {
+    gap: 16px;
+  }
+  .import-masthead nav button {
+    font-size: 11px;
+  }
+  .mapping-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .decision-counts {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .batch-heading h2 {
+    font-size: 18px;
+  }
+}
+
+/* Exact desktop geometry and contrast after native comparison. */
+.content {
+  padding-top: 19px;
+}
+.batch-heading h1 {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+.batch-heading .eyebrow {
+  display: none;
+}
+.batch-heading {
+  min-height: 98px;
+  padding: 16px 20px;
+}
+.batch-heading p {
+  font-size: 12px;
+  margin-top: 9px;
+}
+.batch-list > .section-heading h2 {
+  font-size: 18px;
+  color: #201b2b;
+}
+.batch-list > .section-heading > span {
+  font-size: 12px;
+  color: #40354f;
+  background: #e9e7ee;
+}
+.batch-item {
+  color: #312c3f;
+}
+.batch-item strong {
+  font-size: 13px;
+}
+.batch-item.selected:before {
+  display: none;
+}
+.batch-item small {
+  color: #5c546c;
+}
+.batch-note {
+  background: transparent;
+  color: #625a70;
+}
+.batch-note p {
+  font-size: 11px;
+}
+.mapping {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 16px 20px;
+}
+.mapping-title {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.mapping-grid {
+  display: contents;
+  margin: 0;
+}
+.mapping-grid label {
+  margin: 0;
+  font-size: 13px;
+}
+.mapping-grid select {
+  font-size: 13px;
+  padding: 8px 9px;
+  margin-top: 7px;
+}
+.mapping-action {
+  height: 39px;
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mapping-title p {
+  color: #514a5f;
+  font-size: 12px;
+}
+.mapping-title h3 {
+  font-size: 18px;
+}
+.plan-title h3 {
+  font-size: 20px;
+}
+.plan-title p {
+  font-size: 12px;
+  color: #514a5f;
+}
+.decision-counts button > span {
+  font-size: 13px;
+  color: #514a5f;
+  margin: 0;
+}
+.decision-counts button strong {
+  font-size: 17px;
+  margin: 0;
+}
+.decision-counts button.create,
+.decision-counts button.update,
+.decision-counts button.unchanged,
+.decision-counts button.quarantine {
+  background: transparent;
+  border: 0;
+}
+.decision-counts button.selected {
+  background: #eee7fc;
+}
+.plan-summary .table-scroll {
+  max-height: 286px;
+  overflow: auto;
+}
+.plan-summary th {
+  font-size: 12px;
+  color: #201a2c;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.plan-summary td {
+  font-size: 12px;
+  padding: 10px 12px;
+  color: #292333;
+}
+.plan-summary td small {
+  font-size: 12px;
+  color: #514a5f;
+  margin-top: 4px;
+}
+.plan-summary td .badge {
+  font-size: 11px;
+  color: inherit;
+}
+.plan-summary td .badge.update {
+  color: #54239c;
+}
+.plan-summary td .badge.create {
+  color: #365f34;
+}
+.plan-summary td .badge.quarantine {
+  color: #854809;
+}
+.plan-summary .reason-cell {
+  font-size: 11px;
+}
+.commit-panel .commit-header p {
+  color: #514a5f;
+  font-size: 12px;
+}
+.commit-panel .ack {
+  font-size: 12px;
+}
+.commit-panel .note-label {
+  font-size: 12px;
+}
+.progress {
+  gap: 5px;
+}
+.progress span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.filter-label {
+  color: #554c65;
+}
+.history h3 {
+  font-size: 14px;
+}
+.history strong {
+  font-size: 12px;
+}
+.history p {
+  font-size: 12px;
+  color: #514a5f;
+}
+.history small {
+  color: #5a5268;
+  font-size: 10px;
+}
+.empty-workspace h1 {
+  font-size: 26px;
+}
+.empty-workspace > p {
+  font-size: 14px;
+  color: #514a5f;
+}
+.empty-workspace .eyebrow {
+  font-size: 10px;
+}
+.primary,
+.secondary {
+  font-weight: 600;
+}
+.primary:disabled {
+  opacity: 0.5;
+}
+.notice {
+  margin-bottom: 12px;
+}
+footer {
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .mapping {
+    display: block;
+  }
+  .mapping-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 16px 0;
+  }
+  .mapping-action {
+    width: auto;
+  }
+  .batch-heading h1 {
+    font-size: 23px;
+  }
+  .import-masthead {
+    gap: 18px;
+  }
+  .import-masthead nav {
+    gap: 18px;
+  }
+  .import-masthead .top-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .content {
+    padding-top: 12px;
+  }
+  .mapping-grid select {
+    font-size: 12px;
+  }
+  .mapping-grid label {
+    font-size: 12px;
+  }
+  .mapping-title h3,
+  .plan-title h3 {
+    font-size: 18px;
+  }
+  .mapping-title p,
+  .plan-title p {
+    font-size: 11px;
+  }
+  .progress span {
+    font-size: 11px;
+  }
+  .batch-heading {
+    min-height: 90px;
+  }
+  .batch-heading h1 {
+    font-size: 21px;
+  }
+  .batch-item strong {
+    font-size: 12px;
+  }
+  .batch-list > .section-heading h2 {
+    font-size: 16px;
+  }
+  .batch-item small {
+    display: none;
+  }
+  .decision-counts button > span {
+    font-size: 11px;
+  }
+  .decision-counts button strong {
+    font-size: 15px;
+  }
+  .plan-summary .table-scroll {
+    max-height: 370px;
+  }
+  .batch-heading p {
+    font-size: 10px;
+  }
+  .import-masthead .top-actions button {
+    font-size: 10px;
+  }
+  .commit-header p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .mapping-grid {
+    grid-template-columns: 1fr;
+  }
+  .batch-heading h1 {
+    font-size: 19px;
+  }
+  .progress span {
+    font-size: 10px;
+  }
+  .import-masthead .top-actions {
+    max-width: 158px;
+  }
+  .import-masthead nav {
+    gap: 16px;
+  }
+}
+/* Keep the guarded commit beside its acknowledgement, rather than below a dashboard. */
+.plan-title {
+  margin-bottom: 8px;
+}
+.filter-label {
+  padding: 0;
+  margin-bottom: 8px;
+  height: 20px;
+}
+.commit-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
+  gap: 12px 18px;
+  align-items: end;
+}
+.commit-header {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.commit-panel > .ack {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #42394f;
+  align-self: center;
+}
+.commit-panel > .note-label {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  color: #362d43;
+}
+.commit-panel > .primary {
+  grid-column: 3;
+  grid-row: 2;
+  height: 41px;
+  align-self: end;
+  white-space: nowrap;
+}
+.commit-panel .commit-header h3 {
+  color: #221b2e;
+}
+.commit-panel .commit-header p {
+  color: #514a5f;
+}
+.commit-panel .note-label textarea {
+  font-size: 12px;
+  height: 44px;
+  min-height: 44px;
+  margin-top: 7px;
+}
+.commit-panel > .reconciliation,
+.commit-panel > .rollback-confirm,
+.commit-panel > .error {
+  grid-column: 1/-1;
+}
+.commit-panel > .secondary {
+  grid-column: 3;
+}
+.plan-summary .plan-title .text-button {
+  font-size: 13px;
+}
+.plan-title p {
+  font-size: 12px;
+}
+.batch-heading p {
+  font-size: 12px;
+}
+.plan-summary .badge {
+  font-weight: 500;
+}
+.notice {
+  border-radius: 3px;
+}
+.batch-item strong {
+  color: #312539;
+}
+.batch-heading code {
+  font-size: 12px;
+}
+.note-label textarea::placeholder {
+  color: #736a82;
+}
+.mapping-action {
+  font-weight: 600;
+}
+.primary:focus-visible,
+.secondary:focus-visible,
+.text-button:focus-visible,
+nav button:focus-visible {
+  outline: 2px solid #57329c;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .commit-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .commit-panel > .primary {
+    grid-column: 1/-1;
+    grid-row: 3;
+    justify-self: end;
+  }
+  .commit-panel > .secondary {
+    grid-column: 2;
+  }
+  .commit-panel .ack {
+    font-size: 11px;
+  }
+  .mapping-action {
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .commit-panel {
+    display: block;
+  }
+  .commit-panel > .ack {
+    margin: 14px 0;
+  }
+  .commit-panel > .note-label {
+    margin: 14px 0;
+  }
+  .commit-panel > .primary,
+  .commit-panel > .secondary {
+    margin-top: 8px;
+  }
+  .progress span {
+    padding: 10px 6px;
+  }
+  .filter-label {
+    font-size: 10px;
+    height: auto;
+    gap: 8px;
+  }
+  .plan-title {
+    gap: 8px;
+  }
+  .batch-heading code {
+    font-size: 10px;
+  }
+  .batch-heading p {
+    font-size: 10px;
+  }
+  .table-scroll th {
+    white-space: nowrap;
+  }
+}
+/* Match the chosen reference's readable worksheet typography. */
+@media(min-width:1101px){.import-masthead nav button{font-size:16px}.import-masthead .top-actions button{font-size:14px}.batch-item strong{font-size:15px}.batch-item small{font-size:12px}.batch-heading h1{font-size:28px}.batch-heading p,.batch-heading code{font-size:13px}.progress span{font-size:16px}.mapping-title h3{font-size:20px}.mapping-title p{font-size:14px}.mapping-grid label{font-size:14px}.mapping-grid select{font-size:15px;height:40px}.mapping-action{font-size:14px;height:40px}.plan-title h3{font-size:22px}.plan-title p{font-size:14px}.plan-summary .plan-title .text-button,.filter-label .text-button{font-size:14px}.decision-counts button>span{font-size:16px}.decision-counts button strong{font-size:18px}.plan-summary th{font-size:15px}.plan-summary td{font-size:14px}.plan-summary td:nth-child(3),.plan-summary td:nth-child(4){font-size:14px}.plan-summary td small{font-size:14px}.plan-summary td .badge{font-size:13px}.plan-summary .reason-cell{font-size:13px}.commit-panel .commit-header h3{font-size:20px}.commit-panel .commit-header p{font-size:13px}.commit-panel>.note-label,.commit-panel>.ack{font-size:13px}.commit-panel .note-label textarea{font-size:13px}.commit-panel>.primary{font-size:13px}.filter-label{font-size:11px}.badge.planned,.badge.rolled_back{font-size:11px}}

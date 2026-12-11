@@ -201,7 +201,7 @@ try {
   store = new Store();
   await store.init();
   ready = true;
-  console.log("RowPort ready at " + origin + " with actual local PostgreSQL.");
+  console.log("First Pass ready at " + origin + " with actual local PostgreSQL.");
 } catch (e) {
   server.close();
   await store?.close();

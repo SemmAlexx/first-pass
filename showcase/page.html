@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{SUMMARY}}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>First Pass · Account for every row</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#top">First Pass</a
+      ><span class="edition">CSV → PostgreSQL / {{VERSION}}</span>
+      <nav aria-label="Page">
+        <a href="#decisions">Decisions</a><a href="#reversal">Reversal</a
+        ><a href="#run">Run locally</a><a href="{{REPO}}">GitHub</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="opening">
+        <div>
+          <p class="kicker">IMPORT / RECONCILIATION</p>
+          <h1>A first pass.<br />Before the first write.</h1>
+          <p class="lead">
+            Map a CSV, inspect every proposed change, then commit a sealed plan
+            to an actual PostgreSQL target.
+          </p>
+          <p class="stack">{{STACK}}</p>
+          <a class="button" href="{{RELEASE}}">Download {{VERSION}}</a>
+        </div>
+        <dl class="specification">
+          <div>
+            <dt>Input</dt>
+            <dd>UTF-8 CSV, up to 1,000 rows</dd>
+          </div>
+          <div>
+            <dt>Decisions</dt>
+            <dd>Create · Update · Unchanged · Quarantine</dd>
+          </div>
+          <div>
+            <dt>Write gate</dt>
+            <dd>
+              Reason, quarantine acknowledgement and current target fingerprint
+            </dd>
+          </div>
+          <div>
+            <dt>Return path</dt>
+            <dd>Version-checked, transactional rollback</dd>
+          </div>
+        </dl>
+      </section>
+      <figure class="workspace">
+        <img
+          src="{{SCREEN_0}}"
+          alt="Actual First Pass application showing mapped columns, dry-run decisions and the guarded commit form"
+          width="1487"
+          loading="eager"
+        />
+        <figcaption>
+          01 / Working application · synthetic source · the table scrolls to
+          retain all eight records
+        </figcaption>
+      </figure>
+      <section id="decisions" class="decision-story">
+        <div>
+          <p class="kicker">THE SOURCE DOES NOT DISAPPEAR</p>
+          <h2>Eight rows.<br />Four explicit outcomes.</h2>
+          <p>
+            In this controlled sample, two rows create contacts, one updates a
+            company, one stays unchanged and four are quarantined. The original
+            bytes, normalized values and before/after evidence remain distinct.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/ACCEPTANCE.md"
+            >Inspect verification evidence</a
+          >
+        </div>
+        <div class="decision-ledger">
+          <div>
+            <b>02</b><span>Create</span>
+            <p>New external ID and email</p>
+          </div>
+          <div>
+            <b>01</b><span>Update</span>
+            <p>Existing ID, changed company</p>
+          </div>
+          <div>
+            <b>01</b><span>Unchanged</span>
+            <p>Matches the normalized target</p>
+          </div>
+          <div>
+            <b>04</b><span>Quarantine</span>
+            <p>
+              Invalid email, repeated source emails, target ownership conflict
+            </p>
+          </div>
+          <p class="sum">
+            8 source rows = 3 writes + 1 unchanged + 4 quarantined
+          </p>
+        </div>
+      </section>
+      <section id="reversal" class="reversal">
+        <div>
+          <p class="kicker">COMMIT / RECONCILE / RETURN</p>
+          <h2>A receipt for the write.<br />A guard on the way back.</h2>
+          <p>
+            The committed target contains five contacts in this sample. A
+            rollback can revert this batch only if its affected rows have not
+            changed afterward. History is retained and restored contacts receive
+            new versions.
+          </p>
+        </div>
+        <div class="evidence-pair">
+          <figure>
+            <img
+              src="{{SCREEN_2}}"
+              alt="Actual committed batch and reconciliation receipt"
+              loading="lazy"
+            />
+            <figcaption>Committed batch / actual receipt</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="{{SCREEN_1}}"
+              alt="Actual PostgreSQL target after the reviewed sample was applied"
+              loading="lazy"
+            />
+            <figcaption>Target contacts / actual committed rows</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Inspect the mobile workspace</summary>
+          <img
+            class="phone"
+            src="{{SCREEN_3}}"
+            alt="Actual First Pass workspace at 390 CSS pixels"
+            loading="lazy"
+          />
+        </details>
+      </section>
+      <section id="run" class="run">
+        <div>
+          <p class="kicker">YOUR MACHINE / THE ORIGINAL STACK</p>
+          <h2>Run the complete application.</h2>
+          <p>
+            Node.js 26.7+, npm 11+ and PostgreSQL 19 tools. The installer
+            restores locked dependencies. A private local database is created by
+            the launcher.
+          </p>
+          <p class="caption">
+            This public page is a walkthrough with real captures. The working
+            backend runs locally at <code>{{LOCAL_URL}}</code>.
+          </p>
+        </div>
+        <article>
+          <pre><code id="install-command">node scripts/product.mjs check --pg-bin /path/to/PostgreSQL/bin
+node scripts/product.mjs install --pg-bin /path/to/PostgreSQL/bin
+node scripts/product.mjs start --pg-bin /path/to/PostgreSQL/bin</code></pre>
+          <button id="copy-command" type="button">Copy commands</button>
+          <p id="copy-status" role="status"></p>
+          <a href="{{REPO}}/blob/main/docs/USER_GUIDE.md"
+            >Open the user guide</a
+          >
+        </article>
+      </section>
+      <details class="archive">
+        <summary>
+          Historical 1.0 workflow recording · previous name and interface
+        </summary>
+        <p>
+          The original working backend and workflow are shown below. Current
+          {{VERSION}} interface captures appear above.
+        </p>
+        <video
+          controls
+          preload="none"
+          aria-label="Historical RowPort 1.0 local workflow"
+        >
+          <source src="{{VIDEO}}" type="video/webm" />
+        </video>
+      </details>
+      <section class="scope">
+        <p class="kicker">RELEASE BOUNDARY</p>
+        <p>{{BOUNDARY}}</p>
+        <p>
+          Original self-initiated portfolio product developed with AI
+          assistance. Examples are synthetic. No client engagement, customer
+          usage, revenue or independent security audit is claimed.
+        </p>
+      </section>
+      <footer>
+        <span>First Pass / {{VERSION}} / MIT</span
+        ><a href="{{REPO}}/blob/main/docs/NAME_CHANGE.md">Previously RowPort</a
+        ><a href="{{REPO}}/actions">Automated checks</a
+        ><a href="{{REPO}}/blob/main/SECURITY.md">Security scope</a>
+      </footer>
+    </main>
+  </body>
+</html>

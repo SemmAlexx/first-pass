@@ -68,7 +68,7 @@ test("complete browser flow: map, classify, export, commit and guarded rollback"
   await page.goto(origin);
   await page.waitForTimeout(1400);
   await expect(
-    page.getByRole("heading", { name: "A clear plan for every row." }),
+    page.getByRole("heading", { name: "Start with a reviewable source." }),
   ).toBeVisible();
   expect((await state(request)).contacts).toHaveLength(3);
   await page.getByRole("button", { name: "Load synthetic sample" }).click();
@@ -186,15 +186,13 @@ test("CSV file upload uses explicit mapped source names", async ({
   request,
 }) => {
   await page.goto("/");
-  await page
-    .getByLabel("Upload CSV file")
-    .setInputFiles({
-      name: "custom-columns.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(
-        "ref,person,mail,business\nUI-201,Alex Example,ui201@example.invalid,Studio",
-      ),
-    });
+  await page.getByLabel("Upload CSV file").setInputFiles({
+    name: "custom-columns.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "ref,person,mail,business\nUI-201,Alex Example,ui201@example.invalid,Studio",
+    ),
+  });
   for (const [k, v] of Object.entries({
     external_id: "ref",
     full_name: "person",

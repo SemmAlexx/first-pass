@@ -1,6 +1,6 @@
 # Security and deployment boundaries
 
-RowPort is an unauthenticated local reference for one operator and synthetic data. It binds HTTP and the supplied database configuration to loopback. Do not expose it to a public network or connect its privileged database role to a production database.
+First Pass is an unauthenticated local reference for one operator and synthetic data. It binds HTTP and the supplied database configuration to loopback. Do not expose it to a public network or connect its privileged database role to a production database.
 
 ## Controls implemented
 

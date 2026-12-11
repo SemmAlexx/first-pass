@@ -1,13 +1,13 @@
 {
-  "name": "rowport",
-  "version": "1.0.0",
+  "name": "first-pass",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "description": "CSV migration reference with PostgreSQL dry-run plans, quarantine, reconciliation and guarded rollback",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SemmAlexx/rowport.git"
+    "url": "https://github.com/SemmAlexx/first-pass.git"
   },
   "scripts": {
     "setup": "node scripts/setup.mjs",

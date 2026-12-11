@@ -1,16 +1,16 @@
-# RowPort
+# First Pass
 
-**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/rowport/) · [Download release](https://github.com/SemmAlexx/rowport/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/first-pass/) · [Download release](https://github.com/SemmAlexx/first-pass/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 **A clear plan for every row.** A CSV import and reconciliation reference that writes to actual PostgreSQL, explains rejected records and refuses to roll back over later work.
 
-[![Verify RowPort](https://github.com/SemmAlexx/rowport/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/rowport/actions/workflows/verify.yml)
+[![Verify First Pass](https://github.com/SemmAlexx/first-pass/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/first-pass/actions/workflows/verify.yml)
 
 [Recorded walkthrough](docs/demo.webm) · [Acceptance evidence](docs/ACCEPTANCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Security boundaries](SECURITY.md)
 
-![Actual local RowPort preview with mapped columns, four decision classes and synthetic source rows](docs/preview.png)
+![Actual local First Pass preview with mapped columns, four decision classes and synthetic source rows](docs/preview.png)
 
 ## What it demonstrates
 

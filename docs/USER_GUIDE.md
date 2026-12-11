@@ -1,4 +1,4 @@
-# RowPort 1.0 — user guide
+# First Pass 1.0 — user guide
 
 A local CSV import and reconciliation tool with explicit mapping, dry runs, real PostgreSQL writes and conflict-aware rollback.
 

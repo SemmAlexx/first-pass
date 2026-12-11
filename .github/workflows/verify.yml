@@ -1,4 +1,4 @@
-name: Verify RowPort
+name: Verify First Pass
 on: [push, pull_request]
 permissions:
   contents: read
